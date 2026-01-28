@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visitor Log</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; background:#f6f7f9; }
+    .wrap { max-width: 560px; margin: 40px auto; background:#fff; border-radius:16px; box-shadow:0 10px 24px rgba(0,0,0,.06); padding:24px; }
+    .title { font-weight: 800; color:#1B5E20; margin:0 0 8px; }
+    .muted { color:#6b7280; margin:0 0 16px; }
+    .card { background:#f9fafb; border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+    .row { display:flex; align-items:center; gap:8px; color:#374151; }
+    .status { margin-top:16px; background:#e8f5e8; color:#1B5E20; border:1px solid #c8e6c9; border-radius:10px; padding:12px; font-weight:600; }
+    .small { color:#6b7280; font-size:14px; margin-top:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="title">Visitor Log</h1>
+    <p class="muted">Standalone landing page for QR scans</p>
+
+    <div class="card">
+      <div class="row"><strong>Visitor ID:</strong> <span id="visitorId">Loading…</span></div>
+      <div class="small" id="dt"></div>
+    </div>
+
+    <div class="status" id="status">Logged visitor!</div>
+  </div>
+
+  <!-- Firebase SDK (compat for simplicity) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Read URL params
+    function getParams() {
+      const s = new URLSearchParams(location.search);
+      return {
+        id: s.get('id') || 'N/A',
+        name: decodeURIComponent(s.get('name') || ''),
+        contact: decodeURIComponent(s.get('contact') || ''),
+        t: s.get('t') || new Date().toISOString(),
+      };
+    }
+    function showNow() {
+      const now = new Date();
+      document.getElementById('dt').textContent = now.toLocaleString();
+    }
+
+    // Initialize Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_ltzwUEyG7aLbCH6ifP3msmiyf2f2KtA",
+      authDomain: "tomb-nav-30luyb.firebaseapp.com",
+      projectId: "tomb-nav-30luyb",
+      storageBucket: "tomb-nav-30luyb.firebasestorage.app",
+      messagingSenderId: "881264200419",
+      appId: "1:881264200419:web:a1e7842bb1c471ecb013d6"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    async function autoLog() {
+      const status = document.getElementById('status');
+      try {
+        const p = getParams();
+        console.log('URL params:', p);
+        
+        // Create visitor log document
+        const payload = {
+          visitorid: p.id,
+          name: p.name,
+          email: p.contact, // Store contact number in email field
+          address: '',
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+        };
+        
+        console.log('Attempting to log to Firestore:', payload);
+        const docRef = await db.collection('visitorlog').add(payload);
+        console.log('Document written with ID: ', docRef.id);
+        
+        status.textContent = '✓ Logged visitor!';
+        status.style.background = '#d4edda';
+        status.style.color = '#155724';
+        status.style.border = '1px solid #c3e6cb';
+      } catch (e) {
+        console.error('Firebase error details:', e);
+        console.error('Error code:', e.code);
+        console.error('Error message:', e.message);
+        
+        status.style.background = '#f8d7da';
+        status.style.color = '#721c24';
+        status.style.border = '1px solid #f5c6cb';
+        status.textContent = 'Error logging visit: ' + e.message;
+      }
+    }
+
+    (function init(){
+      const p = getParams();
+      document.getElementById('visitorId').textContent = p.id;
+      showNow();
+      autoLog();
+    })();
+  </script>
+</body>
+</html>
+
+

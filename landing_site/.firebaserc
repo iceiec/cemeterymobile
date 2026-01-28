@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "landing": "tomb-nav-30luyb"
+  },
+  "targets": {
+    "tomb-nav-30luyb": {
+      "hosting": {
+        "landing": [
+          "tomb-nav-landing-visitorlogs"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

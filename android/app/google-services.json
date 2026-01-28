@@ -1,0 +1,143 @@
+{
+  "project_info": {
+    "project_number": "881264200419",
+    "project_id": "tomb-nav-30luyb",
+    "storage_bucket": "tomb-nav-30luyb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:89f149dcd215d016b013d6",
+        "android_client_info": {
+          "package_name": "com.cemeterysystem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:74c0367d92fd7be6b013d6",
+        "android_client_info": {
+          "package_name": "com.mycompany.tombnavmobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:74c0367d92fd7be6b013d6",
+        "android_client_info": {
+          "package_name": "com.tombnav.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:a1b2c3d4e5f6g7h8b013d6",
+        "android_client_info": {
+          "package_name": "com.balcemeteryapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:newclientid123456789",
+        "android_client_info": {
+          "package_name": "com.municipalcemeterysystem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:systemcemeteryid12345",
+        "android_client_info": {
+          "package_name": "com.systemcemetery"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881264200419:android:cemsystemid1234567890",
+        "android_client_info": {
+          "package_name": "com.cemsystem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2i_aWnqfyVADIIQqMGOn1qpY6uRwPW6k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
